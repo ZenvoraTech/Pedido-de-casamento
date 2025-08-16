@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nosso Amor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #000000, #000000);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .frase {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: #e91e63;
+  margin-bottom: 2rem;
+  animation: fadeIn 2s ease-in-out;
+}
+  @media (max-width: 480px) {
+  .frase {
+    font-size: 2rem;
+  }
+}
+
+
+    .video-container {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 9/16;
+      background-color: #000;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      animation: fadeIn 3s ease-in-out;
+      margin-bottom: 2rem;
+    }
+
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .botao {
+      background-color: #8814ac;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      animation: fadeIn 4s ease-in-out;
+      text-decoration: none;
+    }
+
+    .botao:hover {
+      background-color: #000000;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .frase {
+        font-size: 1.5rem;
+      }
+      .botao {
+        font-size: 1rem;
+        padding: 0.8rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="frase">Eu gostaria de aumentar o nível do nosso amor...</div>
+
+  <div class="video-container">
+    <video controls autoplay muted playsinline>
+      <source src="Imagens/Tela-2.mp4" type="video/mp4">
+      Seu navegador não suporta vídeo HTML5.
+    </video>
+  </div>
+
+  <a class="botao" href="Pedido.html">Vem comigo 💖</a>
+
+</body>
+</html>

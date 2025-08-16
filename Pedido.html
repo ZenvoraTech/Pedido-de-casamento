@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pedido de Casamento</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #000000 0%, #000000 100%);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+      color: #fff;
+      padding: 1rem;
+    }
+
+    .titulo {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .botoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .botoes button {
+      background-color: #fff;
+      color: #e91e63;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+
+    .botoes button:hover {
+      transform: scale(1.1);
+    }
+
+  #naoBtn {
+  width: 340px;
+  white-space: nowrap;
+  text-align: center;
+  position: relative; /* para manter o layout original até ser movido */
+}
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    canvas#corações {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    /* Pop-up personalizado */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .popup-content {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      max-width: 90%;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      animation: popupAnim 0.6s ease;
+    }
+
+    .popup-content h2 {
+      color: #e91e63;
+      margin-bottom: 1rem;
+    }
+
+    .popup-content img {
+      max-width: 200px;
+      margin: 1rem 0;
+    }
+
+    @keyframes popupAnim {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 500px) {
+      .botoes {
+        flex-direction: column;
+      }
+
+      .botoes button {
+        width: 100%;
+      }
+
+      .titulo {
+        font-size: 2rem;
+      }
+
+      .popup-content img {
+        max-width: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="titulo">Quer Noivar Comigo?</h1>
+    <div class="botoes">
+      <button onclick="respostaSim()">Sim ❤️</button>
+      <button id="naoBtn">Não 😅</button>
+    </div>
+  </div>
+
+  <!-- Confetes -->
+  <canvas id="corações"></canvas>
+
+  <!-- Pop-up especial -->
+  <div class="popup-overlay" id="popup">
+    <div class="popup-content">
+      <h2>Você disse SIM! ❤️</h2>
+      <p>Mal posso esperar para passar o resto da minha vida ao seu lado.</p>
+      <img src="https://static.vecteezy.com/ti/vetor-gratis/t2/38265944-mao-desenhado-ilustracao-do-a-noivado-anel-dentro-uma-coracao-em-forma-presente-caixa-cor-rabisco-esboco-do-uma-diamante-anel-vetor.jpg" alt="Anel de noivado">
+    </div>
+  </div>
+
+  <script>
+    function respostaSim() {
+      // Confetes
+      confetti({
+        particleCount: 300,
+        spread: 100,
+        origin: { y: 0.6 }
+      });
+
+      setTimeout(() => {
+        confetti({ particleCount: 150, spread: 120, angle: 60, origin: { x: 0 } });
+        confetti({ particleCount: 150, spread: 120, angle: 120, origin: { x: 1 } });
+      }, 300);
+
+      // Mostrar Pop-up
+      document.getElementById('popup').style.display = 'flex';
+    }
+
+    // Botão "Não" fujão
+    const naoBtn = document.getElementById('naoBtn');
+    naoBtn.addEventListener('mouseover', () => {
+      const maxX = window.innerWidth - naoBtn.offsetWidth;
+      const maxY = window.innerHeight - naoBtn.offsetHeight;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      naoBtn.style.position = 'absolute';
+      naoBtn.style.left = `${x}px`;
+      naoBtn.style.top = `${y}px`;
+    });
+
+    // Fundo com corações
+    const canvas = document.getElementById("corações");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const coracoes = [];
+    for (let i = 0; i < 60; i++) {
+      coracoes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 15 + 10,
+        speed: Math.random() * 1 + 0.5
+      });
+    }
+
+    function desenhar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 0, 100, 0.6)";
+      coracoes.forEach(c => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fill();
+        c.y += c.speed;
+        if (c.y > canvas.height) {
+          c.y = 0;
+          c.x = Math.random() * canvas.width;
+        }
+      });
+      requestAnimationFrame(desenhar);
+    }
+    desenhar();
+  </script>
+</body>
+</html>
